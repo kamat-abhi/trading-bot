@@ -48,14 +48,15 @@ trading_bot/
 
 ## How to Run
 
-Run from the project root as a module (so Python resolves the `bot` package correctly):
-
 ```bash
 # MARKET order (BUY)
 python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
 
 # LIMIT order (SELL)
-python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price 60000
+python cli..py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price 60000
+
+# STOP order
+python cli.py --symbol BTCUSDT --side SELL --type STOP --quantity 0.01 --price 57900 --stop-price 58000
 ```
 
 Each run prints:

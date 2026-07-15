@@ -27,19 +27,59 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def confirm_order(validated_input: dict) -> bool:
+    print("You are about to send this order to Binance Futures Testnet.")
+    answer = input("Proceed? (y/n): ").strip().lower()
+    return answer == "y"
+
+
+def prompt_for_order() -> dict:
+    print("\n=== Interactive Order Entry ===")
+    symbol = input("Symbol (e.g. BTCUSDT): ").strip()
+    side = input("Side (BUY/SELL): ").strip()
+    order_type = input("Order type (MARKET/LIMIT/STOP): ").strip()
+    quantity = input("Quantity: ").strip()
+
+    price = None
+    stop_price = None
+    if order_type.upper() in ("LIMIT", "STOP"):
+        price = input("Price: ").strip()
+    if order_type.upper() == "STOP":
+        stop_price = input("Stop price (trigger): ").strip()
+
+    return {
+        "symbol": symbol,
+        "side": side,
+        "order_type": order_type,
+        "quantity": quantity,
+        "price": price,
+        "stop_price": stop_price,
+    }
+
+
 def main():
-    parser = build_parser()
-    args = parser.parse_args()
+    if len(sys.argv) == 1:
+        raw_input_values = prompt_for_order()
+    else:
+        parser = build_parser()
+        args = parser.parse_args()
+        raw_input_values = {
+            "symbol": args.symbol,
+            "side": args.side,
+            "order_type": args.order_type,
+            "quantity": args.quantity,
+            "price": args.price,
+            "stop_price": args.stop_price,
+        }
 
     try:
-        validated = validate_order_input(
-            symbol=args.symbol,
-            side=args.side,
-            order_type=args.order_type,
-            quantity=args.quantity,
-            price=args.price,
-            stop_price=args.stop_price,
-        )
+        validated = validate_order_input(**raw_input_values)
+
+        if not confirm_order(validated):
+            print("Order cancelled by user.")
+            logger.info("Order cancelled by user at confirmation prompt")
+            sys.exit(0)
+
         place_order(validated)
 
     except ValidationError as e:

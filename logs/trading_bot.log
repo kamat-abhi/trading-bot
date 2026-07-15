@@ -69,3 +69,14 @@
 2026-07-16 01:14:44 | INFO     | bot.client | Binance Futures Testnet client initialised
 2026-07-16 01:14:44 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.0015, 'price': 64870.0, 'stopPrice': 65000.0, 'timeInForce': 'GTC'}
 2026-07-16 01:14:45 | INFO     | bot.client | Order response received: {'algoId': 1000000136887073, 'clientAlgoId': 'x-Cb7ytekJed40c39f8884412965c24f', 'algoType': 'CONDITIONAL', 'orderType': 'STOP', 'symbol': 'BTCUSDT', 'side': 'BUY', 'positionSide': 'BOTH', 'timeInForce': 'GTC', 'quantity': '0.0015', 'algoStatus': 'NEW', 'triggerPrice': '65000.00', 'price': '64870.00', 'icebergQuantity': None, 'selfTradePreventionMode': 'EXPIRE_MAKER', 'workingType': 'CONTRACT_PRICE', 'priceMatch': 'NONE', 'closePosition': False, 'priceProtect': False, 'reduceOnly': False, 'createTime': 1784144685457, 'updateTime': 1784144685471, 'triggerTime': 0, 'goodTillDate': 0}
+2026-07-16 01:39:01 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=market, quantity=0.00012, price=None, stop_price=None
+2026-07-16 01:39:06 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:39:06 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.00012}
+2026-07-16 01:39:06 | ERROR    | bot.client | Binance API error: status=400, message=Precision is over the maximum defined for this asset.
+2026-07-16 01:39:06 | ERROR    | bot.orders | place_order failed: APIError(code=-1111): Precision is over the maximum defined for this asset.
+2026-07-16 01:39:39 | DEBUG    | bot.validators | Validating input: symbol=, side=buy, order_type=market, quantity=0.018, price=None, stop_price=None
+2026-07-16 01:39:39 | WARNING  | __main__ | Validation failed: Invalid symbol: ''. Example: BTCUSDT
+2026-07-16 01:40:04 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=market, quantity=.019, price=None, stop_price=None
+2026-07-16 01:40:07 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:40:07 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.019}
+2026-07-16 01:40:08 | INFO     | bot.client | Order response received: {'orderId': 21960285318, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ1d4d704d80977f104b1045', 'price': '0.00', 'origQty': '0.0190', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1784146207941}
