@@ -29,7 +29,7 @@ trading_bot/
 
 2. **Clone this repo and install dependencies**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/kamat-abhi/trading-bot.git
    cd trading_bot
    python -m venv venv
    source venv/bin/activate      # Windows: venv\Scripts\activate
