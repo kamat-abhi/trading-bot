@@ -7,3 +7,17 @@
 2026-07-15 23:01:34 | DEBUG    | bot.validators | Validating input: symbol=btc, side=buy, order_type=market, quantity=5.0, price=None
 2026-07-15 23:01:34 | ERROR    | bot.orders | place_order failed: 'str' object has no attribute 'get'
 2026-07-15 23:02:09 | DEBUG    | bot.validators | Validating input: symbol=btc, side=buy, order_type=market, quantity=5.0, price=None
+2026-07-15 23:47:59 | DEBUG    | bot.validators | Validating input: symbol=btc, side=buy, order_type=market, quantity=5.0, price=None
+2026-07-15 23:48:00 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-15 23:48:00 | INFO     | bot.client | Sending order request: {'symbol': 'BTC', 'side': 'BUY', 'type': 'MARKET', 'quantity': 5.0}
+2026-07-15 23:48:02 | ERROR    | bot.client | Binance API error: status=400, message=Invalid symbol.
+2026-07-15 23:48:02 | ERROR    | bot.orders | place_order failed: APIError(code=-1121): Invalid symbol.
+2026-07-15 23:49:09 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=market, quantity=5.0, price=None
+2026-07-15 23:49:10 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-15 23:49:10 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 5.0}
+2026-07-15 23:49:12 | ERROR    | bot.client | Binance API error: status=400, message=Margin is insufficient.
+2026-07-15 23:49:12 | ERROR    | bot.orders | place_order failed: APIError(code=-2019): Margin is insufficient.
+2026-07-15 23:52:21 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=market, quantity=0.0015, price=None
+2026-07-15 23:52:22 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-15 23:52:22 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.0015}
+2026-07-15 23:52:23 | INFO     | bot.client | Order response received: {'orderId': 21944646431, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ2f5894e65a7e897283f38f', 'price': '0.00', 'origQty': '0.0015', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1784139743559}

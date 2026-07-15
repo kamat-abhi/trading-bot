@@ -1,0 +1,75 @@
+# Simplified Trading Bot — Binance Futures Testnet (USDT-M)
+
+A command-line Python application that places MARKET and LIMIT orders on
+Binance Futures Testnet, with structured logging and input validation.
+
+## Project Structure
+
+```
+trading_bot/
+  bot/
+    __init__.py
+    client.py           # Binance API wrapper (the only file that talks to Binance)
+    orders.py            # Order placement logic + formatted output
+    validators.py         # CLI input validation
+    logging_config.py      # Central logging setup
+    cli.py               # Command-line entry point (argparse)
+  logs/
+    trading_bot.log       # Generated automatically at runtime
+  .env.example
+  requirements.txt
+  README.md
+```
+
+## Setup
+
+1. **Create a Binance Futures Testnet account**
+   - Go to https://testnet.binancefuture.com and log in with GitHub.
+   - Generate an API Key and Secret from the testnet dashboard.
+
+2. **Clone this repo and install dependencies**
+   ```bash
+   git clone <your-repo-url>
+   cd trading_bot
+   python -m venv venv
+   source venv/bin/activate      # Windows: venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+3. **Configure your API credentials**
+   ```bash
+   cp .env.example .env
+   ```
+   Then edit `.env` and paste in your testnet API key/secret:
+   ```
+   BINANCE_API_KEY=your_key_here
+   BINANCE_API_SECRET=your_secret_here
+   ```
+
+## How to Run
+
+Run from the project root as a module (so Python resolves the `bot` package correctly):
+
+```bash
+# MARKET order (BUY)
+python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
+
+# LIMIT order (SELL)
+python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price 60000
+```
+
+Each run prints:
+- The order request summary
+- The order response (orderId, status, executedQty, avgPrice)
+- A success/failure message
+
+All requests, responses, and errors are also written to `logs/trading_bot.log`.
+
+## Error Handling
+
+- **Invalid input** (bad symbol, wrong side, missing price for LIMIT, etc.)
+  is caught in `validators.py` before any network call is made.
+- **Binance API errors** (e.g. invalid symbol, insufficient balance) are
+  caught in `client.py` and logged with the exact Binance error message.
+- **Network failures** (timeouts, connection errors) are caught separately
+  and logged, so the user gets a clear failure message either way.
