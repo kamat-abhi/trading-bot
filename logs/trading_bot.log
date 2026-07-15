@@ -1,0 +1,9 @@
+2026-07-15 22:59:52 | DEBUG    | bot.validators | Validating input: symbol=btc, side=buy, order_type=market, quantity=5.0, price=None
+2026-07-15 22:59:52 | ERROR    | bot.orders | place_order failed: 'str' object has no attribute 'get'
+2026-07-15 23:01:22 | DEBUG    | bot.validators | Validating input: symbol=btc, side=buy, order_type=market, quantity=5.0, price=None
+2026-07-15 23:01:22 | ERROR    | bot.orders | place_order failed: 'str' object has no attribute 'get'
+2026-07-15 23:01:26 | DEBUG    | bot.validators | Validating input: symbol=btc, side=buy, order_type=market, quantity=5.0, price=None
+2026-07-15 23:01:26 | ERROR    | bot.orders | place_order failed: 'str' object has no attribute 'get'
+2026-07-15 23:01:34 | DEBUG    | bot.validators | Validating input: symbol=btc, side=buy, order_type=market, quantity=5.0, price=None
+2026-07-15 23:01:34 | ERROR    | bot.orders | place_order failed: 'str' object has no attribute 'get'
+2026-07-15 23:02:09 | DEBUG    | bot.validators | Validating input: symbol=btc, side=buy, order_type=market, quantity=5.0, price=None

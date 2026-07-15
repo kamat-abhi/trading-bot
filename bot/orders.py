@@ -1,7 +1,7 @@
+from bot.client import send_order
 from bot.logging_config import get_logger
 
 logger = get_logger(__name__)
-
 
 def print_order_summary(validated_input: dict):
     print("\n--- Order Request Summary ---")
@@ -29,7 +29,13 @@ def place_order(validated_input: dict) -> dict:
     print_order_summary(validated_input)
 
     try:
-        response = "response"
+        response = send_order(
+            symbol=validated_input["symbol"],
+            side=validated_input["side"],
+            order_type=validated_input["order_type"],
+            quantity=validated_input["quantity"],
+            price=validated_input["price"],
+        )
         print_order_response(response)
         print(f"✅ SUCCESS: Order placed on Binance Futures Testnet.\n")
         return response
