@@ -3,7 +3,8 @@ from bot.logging_config import get_logger
 logger = get_logger(__name__)
 
 VALID_SIDES = {"BUY", "SELL"}
-VALID_ORDER_TYPES = {"MARKET", "LIMIT"}
+VALID_ORDER_TYPES = {"MARKET", "LIMIT", "STOP"}
+
 class ValidationError(Exception):
     pass
 
@@ -38,9 +39,9 @@ def validate_quantity(quantity: float) -> float:
 
 
 def validate_price(price, order_type: str):
-    if order_type == "LIMIT":
+    if order_type in ("LIMIT", "STOP"):
         if price is None:
-            raise ValidationError("Price is required for LIMIT orders")
+            raise ValidationError(f"Price is required for {order_type} orders")
         try:
             price = float(price)
         except (TypeError, ValueError):
@@ -61,13 +62,13 @@ def validate_stop_price(stop_price, order_type: str):
         if stop_price <= 0:
             raise ValidationError(f"stop_price must be greater than 0, got {stop_price}")
         return stop_price
-    return None 
+    return None
 
 
 def validate_order_input(symbol, side, order_type, quantity, price, stop_price=None):
     logger.debug(
         f"Validating input: symbol={symbol}, side={side}, "
-        f"order_type={order_type}, quantity={quantity}, price={price}"
+        f"order_type={order_type}, quantity={quantity}, price={price}, "
         f"stop_price={stop_price}"
     )
     clean_symbol = validate_symbol(symbol)
@@ -76,7 +77,6 @@ def validate_order_input(symbol, side, order_type, quantity, price, stop_price=N
     clean_quantity = validate_quantity(quantity)
     clean_price = validate_price(price, clean_order_type)
     clean_stop_price = validate_stop_price(stop_price, clean_order_type)
-
 
     return {
         "symbol": clean_symbol,

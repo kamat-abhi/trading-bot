@@ -21,3 +21,51 @@
 2026-07-15 23:52:22 | INFO     | bot.client | Binance Futures Testnet client initialised
 2026-07-15 23:52:22 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.0015}
 2026-07-15 23:52:23 | INFO     | bot.client | Order response received: {'orderId': 21944646431, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ2f5894e65a7e897283f38f', 'price': '0.00', 'origQty': '0.0015', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1784139743559}
+2026-07-16 00:51:12 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=stop, quantity=0.0015, price=Nonestop_price=None
+2026-07-16 00:51:12 | WARNING  | __main__ | Validation failed: Invalid order type: 'STOP'. Must be one of {'LIMIT', 'MARKET'}
+2026-07-16 00:55:38 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=stop, quantity=0.0015, price=Nonestop_price=None
+2026-07-16 00:55:38 | WARNING  | __main__ | Validation failed: stop_price is required for STOP orders
+2026-07-16 00:57:34 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=stop, quantity=0.0015, price=Nonestop_price=64790.0
+2026-07-16 00:57:36 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 00:57:36 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.0015, 'price': None, 'stopPrice': 64790.0, 'timeInForce': 'GTC'}
+2026-07-16 00:57:37 | ERROR    | bot.client | Binance API error: status=400, message=Mandatory parameter 'price' was not sent, was empty/null, or malformed.
+2026-07-16 00:57:37 | ERROR    | bot.orders | place_order failed: APIError(code=-1102): Mandatory parameter 'price' was not sent, was empty/null, or malformed.
+2026-07-16 01:03:04 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=stop, quantity=0.0015, price=64990.0stop_price=64790.0
+2026-07-16 01:03:04 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:03:04 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.0015, 'price': None, 'stopPrice': 64790.0, 'timeInForce': 'GTC'}
+2026-07-16 01:03:06 | ERROR    | bot.client | Binance API error: status=400, message=Mandatory parameter 'price' was not sent, was empty/null, or malformed.
+2026-07-16 01:03:06 | ERROR    | bot.orders | place_order failed: APIError(code=-1102): Mandatory parameter 'price' was not sent, was empty/null, or malformed.
+2026-07-16 01:04:20 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=limit, quantity=0.0015, price=Nonestop_price=None
+2026-07-16 01:04:20 | WARNING  | __main__ | Validation failed: Price is required for LIMIT orders
+2026-07-16 01:04:36 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=limit, quantity=0.0015, price=98.0stop_price=None
+2026-07-16 01:04:37 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:04:37 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.0015, 'price': 98.0, 'timeInForce': 'GTC'}
+2026-07-16 01:04:38 | ERROR    | bot.client | Binance API error: status=400, message=Price less than min price.
+2026-07-16 01:04:38 | ERROR    | bot.orders | place_order failed: APIError(code=-4013): Price less than min price.
+2026-07-16 01:05:21 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=limit, quantity=0.0015, price=64900.0stop_price=None
+2026-07-16 01:05:22 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:05:22 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.0015, 'price': 64900.0, 'timeInForce': 'GTC'}
+2026-07-16 01:05:23 | INFO     | bot.client | Order response received: {'orderId': 21955201307, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJf3e0ba802b776c7a1d6ae6', 'price': '64900.00', 'origQty': '0.0015', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1784144122869}
+2026-07-16 01:06:15 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=limit, quantity=0.0015, price=64870.0stop_price=None
+2026-07-16 01:06:15 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:06:15 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 0.0015, 'price': 64870.0, 'timeInForce': 'GTC'}
+2026-07-16 01:06:16 | INFO     | bot.client | Order response received: {'orderId': 21955329664, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJf53db8eff3d62fde772df8', 'price': '64870.00', 'origQty': '0.0015', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'LIMIT', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'LIMIT', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1784144176293}
+2026-07-16 01:07:23 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=stop, quantity=0.0015, price=64870.0stop_price=64880.0
+2026-07-16 01:07:24 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:07:24 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.0015, 'price': None, 'stopPrice': 64880.0, 'timeInForce': 'GTC'}
+2026-07-16 01:07:24 | ERROR    | bot.client | Binance API error: status=400, message=Mandatory parameter 'price' was not sent, was empty/null, or malformed.
+2026-07-16 01:07:24 | ERROR    | bot.orders | place_order failed: APIError(code=-1102): Mandatory parameter 'price' was not sent, was empty/null, or malformed.
+2026-07-16 01:14:04 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=stop, quantity=0.0015, price=64870.0, stop_price=64880.0
+2026-07-16 01:14:04 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:14:04 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.0015, 'price': 64870.0, 'stopPrice': 64880.0, 'timeInForce': 'GTC'}
+2026-07-16 01:14:05 | ERROR    | bot.client | Binance API error: status=400, message=Order would immediately trigger.
+2026-07-16 01:14:05 | ERROR    | bot.orders | place_order failed: APIError(code=-2021): Order would immediately trigger.
+2026-07-16 01:14:22 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=stop, quantity=0.0015, price=64870.0, stop_price=64900.0
+2026-07-16 01:14:23 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:14:23 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.0015, 'price': 64870.0, 'stopPrice': 64900.0, 'timeInForce': 'GTC'}
+2026-07-16 01:14:23 | ERROR    | bot.client | Binance API error: status=400, message=Order would immediately trigger.
+2026-07-16 01:14:23 | ERROR    | bot.orders | place_order failed: APIError(code=-2021): Order would immediately trigger.
+2026-07-16 01:14:44 | DEBUG    | bot.validators | Validating input: symbol=BTCUSDT, side=buy, order_type=stop, quantity=0.0015, price=64870.0, stop_price=65000.0
+2026-07-16 01:14:44 | INFO     | bot.client | Binance Futures Testnet client initialised
+2026-07-16 01:14:44 | INFO     | bot.client | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP', 'quantity': 0.0015, 'price': 64870.0, 'stopPrice': 65000.0, 'timeInForce': 'GTC'}
+2026-07-16 01:14:45 | INFO     | bot.client | Order response received: {'algoId': 1000000136887073, 'clientAlgoId': 'x-Cb7ytekJed40c39f8884412965c24f', 'algoType': 'CONDITIONAL', 'orderType': 'STOP', 'symbol': 'BTCUSDT', 'side': 'BUY', 'positionSide': 'BOTH', 'timeInForce': 'GTC', 'quantity': '0.0015', 'algoStatus': 'NEW', 'triggerPrice': '65000.00', 'price': '64870.00', 'icebergQuantity': None, 'selfTradePreventionMode': 'EXPIRE_MAKER', 'workingType': 'CONTRACT_PRICE', 'priceMatch': 'NONE', 'closePosition': False, 'priceProtect': False, 'reduceOnly': False, 'createTime': 1784144685457, 'updateTime': 1784144685471, 'triggerTime': 0, 'goodTillDate': 0}
