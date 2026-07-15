@@ -58,6 +58,15 @@ python cli..py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price
 # STOP order
 python cli.py --symbol BTCUSDT --side SELL --type STOP --quantity 0.01 --price 57900 --stop-price 58000
 ```
+You'll be asked to confirm (`Proceed? (y/n)`) before the order is actually sent.
+
+### Interactive mode (bonus: enhanced CLI UX)
+
+Run with no flags at all to be walked through the order step by step:
+
+```bash
+python cli.py
+```
 
 Each run prints:
 - The order request summary
@@ -65,6 +74,13 @@ Each run prints:
 - A success/failure message
 
 All requests, responses, and errors are also written to `logs/trading_bot.log`.
+
+## Bonus Features Implemented
+
+1. **Third order type — Stop-Limit (STOP)**: requires both `--price` (the
+   limit price once triggered) and `--stop-price` (the trigger price).
+2. **Enhanced CLI UX**: a confirmation prompt before any order is sent, and
+   an interactive input mode when no flags are provided.
 
 ## Error Handling
 
