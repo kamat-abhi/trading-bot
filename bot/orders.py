@@ -9,8 +9,10 @@ def print_order_summary(validated_input: dict):
     print(f"Side       : {validated_input['side']}")
     print(f"Order Type : {validated_input['order_type']}")
     print(f"Quantity   : {validated_input['quantity']}")
-    if validated_input["order_type"] == "LIMIT":
+    if validated_input["order_type"] in ("LIMIT", "STOP"):
         print(f"Price      : {validated_input['price']}")
+    if validated_input["order_type"] == "STOP":
+        print(f"Stop Price : {validated_input['stop_price']}")
     print("------------------------------\n")
 
 
@@ -35,6 +37,7 @@ def place_order(validated_input: dict) -> dict:
             order_type=validated_input["order_type"],
             quantity=validated_input["quantity"],
             price=validated_input["price"],
+            stop_price=validated_input["stop_price"],
         )
         print_order_response(response)
         print(f"✅ SUCCESS: Order placed on Binance Futures Testnet.\n")

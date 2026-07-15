@@ -16,11 +16,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--side", required=True, choices=["BUY", "SELL", "buy", "sell"],
                          help="Order side")
     parser.add_argument("--type", required=True, dest="order_type",
-                         choices=["MARKET", "LIMIT", "market", "limit"],
+                         choices=["MARKET", "LIMIT", "STOP", "market", "limit", "stop"],
                          help="Order type")
     parser.add_argument("--quantity", required=True, type=float, help="Order quantity")
     parser.add_argument("--price", required=False, type=float, default=None,
-                         help="Limit price (required only for LIMIT orders)")
+                         help="Limit price (required for LIMIT and STOP orders)")
+    parser.add_argument("--stop-price", required=False, type=float, default=None,
+                         dest="stop_price",
+                         help="Trigger price (required only for STOP orders)")
     return parser
 
 
@@ -35,6 +38,7 @@ def main():
             order_type=args.order_type,
             quantity=args.quantity,
             price=args.price,
+            stop_price=args.stop_price,
         )
         place_order(validated)
 

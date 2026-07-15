@@ -50,17 +50,33 @@ def validate_price(price, order_type: str):
         return price
     return None
 
+def validate_stop_price(stop_price, order_type: str):
+    if order_type == "STOP":
+        if stop_price is None:
+            raise ValidationError("stop_price is required for STOP orders")
+        try:
+            stop_price = float(stop_price)
+        except (TypeError, ValueError):
+            raise ValidationError(f"stop_price must be a number, got '{stop_price}'")
+        if stop_price <= 0:
+            raise ValidationError(f"stop_price must be greater than 0, got {stop_price}")
+        return stop_price
+    return None 
 
-def validate_order_input(symbol, side, order_type, quantity, price):
+
+def validate_order_input(symbol, side, order_type, quantity, price, stop_price=None):
     logger.debug(
         f"Validating input: symbol={symbol}, side={side}, "
         f"order_type={order_type}, quantity={quantity}, price={price}"
+        f"stop_price={stop_price}"
     )
     clean_symbol = validate_symbol(symbol)
     clean_side = validate_side(side)
     clean_order_type = validate_order_type(order_type)
     clean_quantity = validate_quantity(quantity)
     clean_price = validate_price(price, clean_order_type)
+    clean_stop_price = validate_stop_price(stop_price, clean_order_type)
+
 
     return {
         "symbol": clean_symbol,
@@ -68,4 +84,5 @@ def validate_order_input(symbol, side, order_type, quantity, price):
         "order_type": clean_order_type,
         "quantity": clean_quantity,
         "price": clean_price,
+        "stop_price": clean_stop_price,
     }

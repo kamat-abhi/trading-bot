@@ -38,7 +38,7 @@ def get_client() -> Client:
     return _client_instance
 
 
-def send_order(symbol: str, side: str, order_type: str, quantity: float, price: float = None) -> dict:
+def send_order(symbol: str, side: str, order_type: str, quantity: float, price: float = None, stop_price: float = None) -> dict:
 
     client = get_client()
 
@@ -52,6 +52,11 @@ def send_order(symbol: str, side: str, order_type: str, quantity: float, price: 
     if order_type == "LIMIT":
         order_params["price"] = price
         order_params["timeInForce"] = "GTC"
+
+    elif order_type == "STOP":
+        order_params["price"] = price
+        order_params["stopPrice"] = stop_price
+        order_params["timeInForce"] = "GTC"    
 
     logger.info(f"Sending order request: {order_params}")
 
