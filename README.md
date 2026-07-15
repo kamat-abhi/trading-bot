@@ -13,10 +13,10 @@ trading_bot/
     orders.py            # Order placement logic + formatted output
     validators.py         # CLI input validation
     logging_config.py      # Central logging setup
-    cli.py               # Command-line entry point (argparse)
   logs/
     trading_bot.log       # Generated automatically at runtime
   .env.example
+  cli.py               # Command-line entry point (argparse)
   requirements.txt
   README.md
 ```
